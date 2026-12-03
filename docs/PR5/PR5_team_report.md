@@ -6,7 +6,7 @@
 - Javier Rivera
 - Trystan McCutcheon
 - Utsav Ray
-  
+
 ## 1. Feature Scope
 
 ### Feature Name
@@ -49,7 +49,13 @@ As a user, I want to remove my own map pins, so that outdated or unnecessary rep
 
 The complete risk register is available in [risk_register.md](risk_register.md).
 
-The top three risks and their explanations will be finalized after all team members submit their individual risks and the team establishes the cutoff.
+1. **AR-02 - Delayed Feature Integration (1.8 days):** This risk ranks highest because delays in completing and merging individual components could leave insufficient time for integration and regression testing before the final deadline.
+
+2. **AR-01 - Incorrect Report Ownership Validation (1.5 days):** Incorrect ownership validation could allow users to remove reports belonging to other users, violating a primary acceptance criterion and compromising report security.
+
+3. **TM-03 - Team Scheduling (1.5 days):** Conflicting academic and work schedules could prevent team members from coordinating effectively, delaying development and integration.
+
+These three risks rank highest based on exposure, calculated by multiplying probability by estimated cost in days. Each has a named owner and an RMMM plan documented in the owner's individual file. Risks below the cutoff will continue to be monitored throughout development.
 
 ## 3. Change Control
 
@@ -61,17 +67,20 @@ Any proposed change outside the agreed feature scope must be documented in a Git
 
 ## 5. Build Plan
 
-The team will implement the map pin removal feature between December 3 and December 10. Each component will have a separate GitHub Issue with an assigned owner.
+The team will implement the map pin removal feature between December 3 and December 10. Each component is tracked through a separate GitHub Issue.
 
-| Team Member | Responsibility | Completion Criteria | Target Date |
-|---|---|---|---|
-| Javier Rivera | Implement the removal button in the existing map interface. | The removal button appears only on reports belonging to the signed-in user. | Dec 7 |
-| Utsav Ray | Implement the backend functionality for removing a selected report. | A successfully removed report no longer appears on the map, including after refreshing the page. | Dec 7 |
-| Amber Rama | Implement report ownership validation and perform regression testing. | Owners can remove their own reports, non-owners are denied, and existing report functionality continues to work. | Dec 8 |
-| Trystan McCutcheon | Implement error handling for unsuccessful removal attempts. | Users receive an appropriate error message when removal fails. | Dec 8 |
+| Team Member | Responsibility | Completion Criteria | Target Date | GitHub Issue |
+|---|---|---|---|---|
+| Javier Rivera | Implement the removal button in the existing map interface. | The removal button appears only on reports belonging to the signed-in user. | Dec 7 | [#122](https://github.com/adaammo/lost_found-cs250/issues/122) |
+| Utsav Ray | Implement the backend functionality for removing a selected report. | A successfully removed report no longer appears on the map, including after refreshing the page. | Dec 7 | [#123](https://github.com/adaammo/lost_found-cs250/issues/123) |
+| Amber Rama | Implement report ownership validation and perform regression testing. | Owners can remove their own reports, non-owners are denied, and existing report functionality continues to work. | Dec 8 | [#121](https://github.com/adaammo/lost_found-cs250/issues/121) |
+| Trystan McCutcheon | Implement error handling for unsuccessful removal attempts. | Users receive an appropriate error message when removal fails. | Dec 8 | [#124](https://github.com/adaammo/lost_found-cs250/issues/124) |
 
-On December 9, the team will integrate all components, review the acceptance criteria, and run final tests. Any remaining defects will be addressed before the December 10 deadline at 2:00 PM.
+On December 9, the team plans to integrate all components, review the acceptance criteria, and run final tests. Any remaining defects will be addressed before the December 10 deadline at 2:00 PM.
 
 Each member will work on their own branch and submit a pull request for teammate review before merging into main.
 
+### Repository Access Blocker
+
+Utsav Ray reported that he does not currently have repository write access. His proposed feature responsibility is documented in Issue #123 and the project board, but formal GitHub assignment is pending resolution of his access issue. His individual PR5 risks were not available when the shared risk register was finalized.
 The proposed responsibilities and internal deadlines are subject to team confirmation.
