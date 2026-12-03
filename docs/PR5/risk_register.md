@@ -4,14 +4,18 @@
 
 | ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure | Response | Trigger | Owner | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| AR-02 | Given that our team will work on separate parts of the feature and has until December 10 to complete it, then there is concern that delays in completing or merging individual components could leave insufficient time for integration and regression testing. | Project | 0.6 | 2 Critical | 3 | 1.8 | Mitigate | A required feature component remains unfinished or unmerged by December 8. | Amber Rama (proposed) | Open |
-| AR-01 | Given that our inherited application allows users to create and view item reports but does not currently allow users to remove their own map pins, then there is concern that incorrect ownership validation in the new feature could allow a user to remove another user's report. | Technical | 0.5 | 2 Critical | 3 | 1.5 | Mitigate | A non-owner successfully removes another user's report during testing. | Amber Rama (proposed) | Open |
-| JR-02 | Given that the map pin removal feature modifies existing map interactions, then there is concern that removing reports could unintentionally affect existing map functionality and create regressions. | Technical | 0.4 | 2 Critical | 3 | 1.2 | Mitigate | Existing report or map functionality fails after removal functionality is introduced. | Javier Rivera (proposed) | Open |
-| TM-03 | Given that the team is composed of full-time students with part-time jobs there is a concern that meeting outside of class would not occur. | Business | 0.5 | 3 Marginal | 3 | 1.5 | Avoid | No meeting within a PR sprint. | Trystan McCutcheon (proposed) | Open |
-| TM-04 | Given that our inherited project does not allow for removing pins there is a concern that a larger user-base can experience a cluttered map rendering the systems unusable. | Project | 0.7 | 2 Critical | 3 | 1.4 | Avoid | A pin is placed in a high traffic area with more than 3 pins within a +-0.1 longitutde and latitude| Trystan McCutcheon (proposed) | Open |
+| AR-02 | Given that our team will work on separate parts of the feature and has until December 10 to complete it, then there is concern that delays in completing or merging individual components could leave insufficient time for integration and regression testing. | Project | 0.6 | 2 Critical | 3 | 1.8 | Mitigate | A required feature component remains unfinished or unmerged by December 8. | Amber Rama | Open |
+| AR-01 | Given that our inherited application allows users to create and view item reports but does not currently allow users to remove their own map pins, then there is concern that incorrect ownership validation in the new feature could allow a user to remove another user's report. | Technical | 0.5 | 2 Critical | 3 | 1.5 | Mitigate | A non-owner successfully removes another user's report during testing. | Amber Rama | Open |
+| TM-03 | Given that the team is composed of full-time students with part-time jobs, then there is concern that meeting outside of class would not occur. | Project | 0.5 | 3 Marginal | 3 | 1.5 | Avoid | Last-minute deadlines and unclear responses indicate scheduling issues. | Trystan McCutcheon | Open |
+| **CUTOFF** | **Risks above this line require full RMMM plans.** | - | - | - | - | - | - | - | - | - |
+| TM-04 | Given that our inherited project does not allow for removing pins, then there is concern that a larger user base could experience a cluttered map that makes the application difficult to use. | Business | 0.7 | 2 Critical | 2 | 1.4 | Avoid | More than three pins appear within the same high-traffic area. | Trystan McCutcheon | Open |
+| JR-02 | Given that the map pin removal feature modifies existing map interactions, then there is concern that removing reports could unintentionally affect existing map functionality and create regressions. | Technical | 0.4 | 2 Critical | 3 | 1.2 | Mitigate | Existing report or map functionality fails after removal functionality is introduced. | Javier Rivera | Open |
+| JR-01 | Given that report ownership information is inherited from another team's implementation, then there is concern that the remove button may be displayed to users who do not own the selected report. | Technical | 0.5 | 2 Critical | 2 | 1.0 | Mitigate | A non-owner can view or interact with report-removal controls. | Javier Rivera | Open |
 
+## Cutoff Justification
 
-## Cutoff
+The cutoff is placed below the three risks with the highest exposure. These risks threaten the development schedule, report ownership security, and team coordination. Risks below the cutoff will continue to be monitored throughout development.
 
-The cutoff will be placed below the top 3 to 5 risks after all individual risks have been added, sorted by exposure, and reviewed by the team.
+## Submission Note
 
+This register includes the six risks submitted by Amber Rama, Trystan McCutcheon, and Javier Rivera. Utsav Ray reported that he does not currently have repository write access, and his individual risks were not available when this register was prepared.
