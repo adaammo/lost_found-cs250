@@ -53,9 +53,11 @@ The complete risk register is available in [risk_register.md](risk_register.md).
 
 2. **AR-01 - Incorrect Report Ownership Validation (1.5 days):** Incorrect ownership validation could allow users to remove reports belonging to other users, violating a primary acceptance criterion and compromising report security.
 
-3. **TM-03 - Team Scheduling (1.5 days):** Conflicting academic and work schedules could prevent team members from coordinating effectively, delaying development and integration.
+3. **UR-01 - Incorrect Report Deletion (1.5 days):** Duplicate reports could cause the backend removal functionality to delete the wrong report if unique report identifiers are not used. This directly threatens the accuracy and reliability of the feature.
 
-These three risks rank highest based on exposure, calculated by multiplying probability by estimated cost in days. Each has a named owner and an RMMM plan documented in the owner's individual file. Risks below the cutoff will continue to be monitored throughout development.
+TM-03 (Team Scheduling) is also tied at 1.5 days of exposure. The cutoff includes all four risks with an exposure of 1.5 days or higher to avoid separating equally ranked risks. Each of these risks has a named owner and an RMMM plan prepared by its owner.
+
+Risks are ranked by exposure, calculated by multiplying probability by estimated cost in days. Risks below the cutoff will continue to be monitored throughout development.
 
 ## 3. Change Control
 
@@ -82,5 +84,4 @@ Each member will work on their own branch and submit a pull request for teammate
 
 ### Repository Access Blocker
 
-Utsav Ray reported that he does not currently have repository write access. His proposed feature responsibility is documented in Issue #123 and the project board, but formal GitHub assignment is pending resolution of his access issue. His individual PR5 risks were not available when the shared risk register was finalized.
-The proposed responsibilities and internal deadlines are subject to team confirmation.
+Utsav Ray reported that he does not currently have repository write access. His feature responsibility is documented in Issue #123 and the project board, but formal GitHub assignment is pending resolution of his access issue. He provided his individual risk assessment and RMMM plans separately, and both of his risks have been incorporated into the shared risk register.
