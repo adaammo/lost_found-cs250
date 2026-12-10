@@ -182,6 +182,8 @@ export async function callProfileService(token: string)
   }
 }
 
+{/* <Group 4 Edit: Javier Rivera> (Github issue/TODO #122 Feature implementation) */}
+{/* Removal button for reports */}
 export async function deleteItemReport(itemId: string) {
   try {
     const supabaseServer = createClient();
