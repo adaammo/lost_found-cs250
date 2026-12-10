@@ -181,3 +181,42 @@ export async function callProfileService(token: string)
     error: "Something happened internally."
   }
 }
+
+export async function deleteItemReport(itemId: string) {
+  try {
+    const supabaseServer = createClient();
+
+    const {
+      data: { session },
+      error,
+    } = await (await supabaseServer).auth.getSession();
+
+    if (error || !session) {
+      return {
+        ok: false,
+        error: "No session found.",
+      };
+    }
+
+    const token = session.access_token;
+
+    const response = await axios.delete(
+      `${API_URL}/items/${itemId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    return {
+      ok: true,
+      data: response.data,
+    };
+  } catch {
+    return {
+      ok: false,
+      error: "Failed to remove report.",
+    };
+  }
+}
