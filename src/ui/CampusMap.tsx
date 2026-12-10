@@ -21,7 +21,12 @@ import { Dispatch, SetStateAction, useState, useTransition } from "react";
 import { AnimatePresence, easeInOut, motion } from "motion/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { insertItemReport } from "../lib/fastapiClient";
+import { 
+  insertItemReport,
+  // TODO #122 Feature
+  deleteItemReport
+} from "../lib/fastapiClient";
+
 
 // This is the lat,lng from google of the center of sdsu
 const SDSU_CENTER: [number, number] = [32.7757, -117.0719];
@@ -701,10 +706,32 @@ export default function CampusMap({
                   {/* Removal button for reports */}
                   {user && selectedItem.owner_id === user.user_id && (
                     <button
-                      onClick={() => {
+                      onClick={async () => {
                         /* This console log and alert call are only for debugging purposes and will be removed or disabled after back end method is made */
-                        console.log("Owner:",selectedItem.owner_id,"User:",user,"User_ID:",user?.user_id)
-                        alert("Report removal functionality will be connected in the next implementation step.");
+                        // console.log("Owner:",selectedItem.owner_id,"User:",user,"User_ID:",user?.user_id)
+                        // alert("Report removal functionality will be connected in the next implementation step.");
+
+                        // Final implementation
+                        const confirmed = window.confirm(
+                          "Are you sure you want to remove this report?"
+                        );
+
+                        if (!confirmed) {
+                          return;
+                        }
+
+                        const result = await deleteItemReport(
+                          selectedItem.id
+                        );
+
+                        if (!result.ok) {
+                          alert(result.error);
+                          return;
+                        }
+
+                        alert("Report removed successfully.");
+
+                        window.location.reload();
                       }}
                       className="
                       w-full 
