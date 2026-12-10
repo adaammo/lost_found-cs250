@@ -9,7 +9,7 @@ Issue: [Issue #121](https://github.com/adaammo/lost_found-cs250/issues/121)
 ## 2. My Code
 
 - [Amber final branch](https://github.com/adaammo/lost_found-cs250/tree/amber-final)
-- Pull request: Add ownership validation tests and evidence
+- [Pull request #133](https://github.com/adaammo/lost_found-cs250/pull/133)
 
 ## 3. My Tests
 
