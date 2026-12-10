@@ -69,3 +69,17 @@ class ItemsService:
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail="Something went wrong trying to save your item."
             )
+
+    """
+    Trystan's Implementation: checks if the requester that went through the router is the owner of the pin, if not logged in or not owner then error 403
+    """
+    def delete_item(self, item_id: str, requester_id: str):
+        result = (self.supabase.table("items")
+            .delete()
+            .eq("id", item_id)
+            .eq("owner_id", requester_id)
+            .execute()
+        )
+        if not result.data:
+            raise HTTPException(status_code=403, detail="Item does not exist or is not yours.")
+        return {"ok": True}
