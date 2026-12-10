@@ -13,6 +13,19 @@ async def get_items(
     return service.read_items()
 
 """
+Trystan's Implementation: checks if user is logged in with supabase
+"""
+@router.delete("/items/{item_id}")
+async def delete_item(
+    item_id: str,
+    user: UserModel = Depends(get_user),
+    supabase = Depends(get_supabase)
+):
+    service = ItemsService(supabase)
+    return service.delete_item(item_id, user.id)
+
+
+"""
 Creates a new item report for the logged-in user.
 get_user checks the Authorization header (401 if missing/invalid),
 get_supabase gives a client that acts as that user (so RLS rules apply).
