@@ -696,6 +696,30 @@ export default function CampusMap({
                         {selectedItem.longitude.toFixed(5)}
                       </p>
                     </div>
+
+                  {/* <Group 4 Edit: Javier Rivera> (Github issue/TODO #122 Feature implementation) */}
+                  {/* Removal button for reports */}
+                  {user && selectedItem.owner_id === user.user_id && (
+                    <button
+                      onClick={() => {
+                        /* This console log and alert call are only for debugging purposes and will be removed or disabled after back end method is made */
+                        console.log("Owner:",selectedItem.owner_id,"User:",user,"User_ID:",user?.user_id)
+                        alert("Report removal functionality will be connected in the next implementation step.");
+                      }}
+                      className="
+                      w-full 
+                      bg-yellow-600 
+                      rounded-md 
+                      py-3 
+                      font-bold 
+                      cursor-pointer 
+                      hover:opacity-90 
+                      "
+                    >
+                      Remove Report
+                    </button>
+                  )}
+
                   </div>
 
                   {/* ========================================== */}
