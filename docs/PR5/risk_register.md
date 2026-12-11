@@ -8,14 +8,12 @@
 | AR-01 | Given that our inherited application allows users to create and view item reports but does not currently allow users to remove their own map pins, then there is concern that incorrect ownership validation in the new feature could allow a user to remove another user's report. | Technical | 0.5 | 2 Critical | 3 | 1.5 | Mitigate | A non-owner successfully removes another user's report during testing. | Amber Rama | Closed |
 | TM-03 | Given that the team is composed of full-time students with part-time jobs, then there is concern that meeting outside of class would not occur. | Project | 0.5 | 3 Marginal | 3 | 1.5 | Avoid | Last-minute deadlines and unclear responses indicate scheduling issues. | Trystan McCutcheon | Open |
 | **CUTOFF** | **Risks above this line require full RMMM plans.** | - | - | - | - | - | - | - | - | - |
+| UR-01 | Given that the inherited application accepts duplicate item reports as documented in Issue #93, then there is concern that the backend removal functionality could delete the wrong report if reports are not identified uniquely. | Technical | 0.5 | 2 Critical | 3 | 1.5 | Mitigate | Deleting one report affects another report with identical information. | Utsav Ray | Closed |
 | TM-04 | Given that our inherited project does not allow for removing pins, then there is concern that a larger user base could experience a cluttered map that makes the application difficult to use. | Business | 0.7 | 2 Critical | 2 | 1.4 | Avoid | More than three pins appear within the same high-traffic area. | Trystan McCutcheon | Open |
 | JR-02 | Given that the map pin removal feature modifies existing map interactions, then there is concern that removing reports could unintentionally affect existing map functionality and create regressions. | Technical | 0.4 | 2 Critical | 3 | 1.2 | Mitigate | Existing report or map functionality fails after removal functionality is introduced. | Javier Rivera | Open |
+| UR-02 | Given that the backend removal feature must update the application's stored report data, then there is concern that an incomplete removal operation could cause deleted reports to reappear after refreshing the application. | Technical | 0.4 | 2 Critical | 3 | 1.2 | Mitigate | A successfully removed report reappears after refreshing the application. | Utsav Ray | Watching |
 | JR-01 | Given that report ownership information is inherited from another team's implementation, then there is concern that the remove button may be displayed to users who do not own the selected report. | Technical | 0.5 | 2 Critical | 2 | 1.0 | Mitigate | A non-owner can view or interact with report-removal controls. | Javier Rivera | Open |
 
 ## Cutoff Justification
 
 The cutoff is placed below the three risks with the highest exposure. These risks threaten the development schedule, report ownership security, and team coordination. Risks below the cutoff will continue to be monitored throughout development.
-
-## Submission Note
-
-This register includes the six risks submitted by Amber Rama, Trystan McCutcheon, and Javier Rivera. Utsav Ray reported that he does not currently have repository write access, and his individual risks were not available when this register was prepared.
